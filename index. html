@@ -1,0 +1,204 @@
+here<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لغيثة 💗</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  font-family:"Poppins",sans-serif;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#ffd6e8,#fff0f6);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.container{
+  background:#fff;
+  padding:28px 22px;
+  border-radius:22px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.12);
+  text-align:center;
+  width:90%;
+  max-width:380px;
+  animation:fadeUp .8s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(20px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+h1{
+  color:#ff5c8a;
+  margin-bottom:10px;
+  font-size:24px;
+}
+
+h2{
+  color:#ff7fa3;
+  font-weight:500;
+  margin-bottom:26px;
+  font-size:17px;
+  line-height:1.6;
+}
+
+.buttons{
+  display:flex;
+  justify-content:center;
+  gap:16px;
+}
+
+button{
+  border:none;
+  padding:12px 22px;
+  border-radius:25px;
+  font-size:15px;
+  cursor:pointer;
+  transition:.25s ease;
+}
+
+#yes{
+  background:#ff5c8a;
+  color:#fff;
+}
+
+#yes:active{
+  transform:scale(.95);
+}
+
+#no{
+  background:#eee;
+  color:#666;
+  position:relative;
+}
+
+.message{
+  display:none;
+  margin-top:20px;
+  font-size:15px;
+  color:#ff5c8a;
+  line-height:1.7;
+  animation:fadeUp .6s ease forwards;
+  white-space:pre-line;
+}
+
+/* hearts */
+.heart{
+  position:absolute;
+  font-size:18px;
+  animation:float 4s linear forwards;
+  opacity:.85;
+}
+
+@keyframes float{
+  0%{transform:translateY(0) scale(1)}
+  100%{transform:translateY(-500px) scale(1.6);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>غيثة 💗</h1>
+  <h2 id="question"></h2>
+
+  <div class="buttons">
+    <button id="yes">نعم 🌸</button>
+    <button id="no">لا</button>
+  </div>
+
+  <div class="message" id="message">
+Happy valentine day 💗🫂  
+ربنا يخليك لقلبي ديماا  
+يا وريدي يا شراييني يا حياتي كلها  
+
+ثاني عيد بلا بعض، معليش  
+إن شاء الله تاليتها مع بعض  
+
+نكون لك نجمة وكونيلي قمر  
+يا أحلى قمرة 💗  
+أحلى بنيتة عرفتها  
+
+غدوة ثاني Ur birthday  
+مالا كل عام ونتي ديالي 💗  
+كل عام ونتي شمعة فحياتي ضاوية  
+كل عام ونتي روح وأمل وسند  
+يخليني نتقدم ونقدم كثر  
+
+I love youu Ghita more day by day 💗🎀  
+
+🐥 from: ur ktkot mustapha
+  </div>
+</div>
+
+<script>
+const questions = [
+  "تحبيني؟",
+  "تحبي تكوني my valentine",
+  "تحبي تكوني خاضعة لي 🙂 لا ضاحك برك",
+  "هل تظني انك نتي كل حياتي؟",
+  "هلا نبقاو طول العمر مع بعض؟",
+  "تعرفي شحال مكانتك وقيمتك في قلبي ولا لا؟",
+  "تقبلي نجي نبوسك يا زين؟ 🙂",
+  "تقبلي نكون ur therapist",
+  "هل انا الشاب العربي؟ 😂",
+  "هل نتي لي عشق قلبي وليها مال؟",
+  "هل تقدري تحيدي لولاد من طريقنا 🙂 كنغير ومباغيش نزعفك بشي حاجة فهمي روحك 🙂",
+  "هل تحبي مفاجأة صغيرة قبل الرسالة؟ 🎁" // السؤال المفاجأة الأخير
+];
+
+let index = 0;
+const questionEl = document.getElementById("question");
+const yesBtn = document.getElementById("yes");
+const noBtn = document.getElementById("no");
+const message = document.getElementById("message");
+const buttons = document.querySelector(".buttons");
+
+questionEl.textContent = questions[index];
+
+// حركة زر "لا" أقوى
+noBtn.addEventListener("mouseover",()=>{
+  const x = Math.random()*300 - 150;
+  const y = Math.random()*300 - 150;
+  noBtn.style.transform = `translate(${x}px,${y}px)`;
+});
+
+yesBtn.addEventListener("click",()=>{
+  index++;
+  if(index < questions.length){
+    questionEl.textContent = questions[index];
+  }else{
+    buttons.style.display="none";
+    questionEl.style.display="none";
+    message.style.display="block";
+    hearts();
+  }
+});
+
+function hearts(){
+  for(let i=0;i<40;i++){ // زيادة عدد القلوب
+    setTimeout(()=>{
+      const h=document.createElement("div");
+      h.className="heart";
+      h.innerHTML="💗";
+      h.style.left=Math.random()*100+"vw";
+      h.style.bottom="-20px";
+      document.body.appendChild(h);
+      setTimeout(()=>h.remove(),4000);
+    },i*120);
+  }
+}
+</script>
+
+</body>
+</html>
